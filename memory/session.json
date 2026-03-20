@@ -1,0 +1,89 @@
+{
+  "target_ip": "10.48.142.147",
+  "platform": "thm",
+  "box_name": "simple-ctf",
+  "open_ports": [
+    {
+      "port": 22,
+      "protocol": "tcp",
+      "service": "ssh",
+      "version": "OpenSSH 8.2p1 Ubuntu 4ubuntu0.11 (Ubuntu Linux; protocol 2.0)"
+    },
+    {
+      "port": 80,
+      "protocol": "tcp",
+      "service": "http",
+      "version": "Python http.server 3.5 - 3.10"
+    },
+    {
+      "port": 443,
+      "protocol": "tcp",
+      "service": "ssl/http",
+      "version": "Apache httpd"
+    },
+    {
+      "port": 3306,
+      "protocol": "tcp",
+      "service": "mysql",
+      "version": "MySQL (unauthorized)"
+    }
+  ],
+  "web_paths": [
+    "/03/20",
+    "//10.48.142.147/ee5f86f8-d2b4-4977-ad9f-f71ff7bfbacb"
+  ],
+  "subdomains": [],
+  "tech_stack": [],
+  "os_guess": "Linux",
+  "creds": [],
+  "hashes": [],
+  "ssh_keys": [],
+  "user_shell": null,
+  "root_shell": null,
+  "lhost": "",
+  "lport": 4444,
+  "user_flag": null,
+  "root_flag": null,
+  "other_flags": [],
+  "tried_exploits": [],
+  "successful_exploit": null,
+  "privesc_vector": null,
+  "events": [
+    {
+      "time": "2026-03-20T13:40:05.054599",
+      "agent": "recon",
+      "event": "started",
+      "detail": "target=10.48.142.147"
+    },
+    {
+      "time": "2026-03-20T13:40:28.053486",
+      "agent": "recon",
+      "event": "run_gobuster_output",
+      "detail": "2026/03/20 13:40:28 the server returns a status code that matches the provided options for non existing urls. http://10.48.142.147/ee5f86f8-d2b4-4977-ad9f-f71ff7bfbacb => 405 (Length: 472). Please exclude the response length or the status code or set the wildcard option.. To continue please exclude "
+    },
+    {
+      "time": "2026-03-20T13:41:30.655406",
+      "agent": "recon",
+      "event": "run_nmap_quick_output",
+      "detail": "Starting Nmap 7.98 ( https://nmap.org ) at 2026-03-20 13:41 +1100\nNmap scan report for bricks.thm (10.48.142.147)\nHost is up (0.21s latency).\nNot shown: 996 closed tcp ports (reset)\nPORT     STATE SERVICE  VERSION\n22/tcp   open  ssh      OpenSSH 8.2p1 Ubuntu 4ubuntu0.11 (Ubuntu Linux; protocol 2.0)\n"
+    },
+    {
+      "time": "2026-03-20T13:42:14.133320",
+      "agent": "recon",
+      "event": "run_whatweb_output",
+      "detail": "\u001b[1m\u001b[34mhttp://10.48.142.147:80\u001b[0m [405 Method Not Allowed] \u001b[1mCountry\u001b[0m[\u001b[0m\u001b[22mRESERVED\u001b[0m][\u001b[1m\u001b[31mZZ\u001b[0m], \u001b[1mHTTPServer\u001b[0m[\u001b[1m\u001b[36mWebSockify Python/3.8.10\u001b[0m], \u001b[1mIP\u001b[0m[\u001b[0m\u001b[22m10.48.142.147\u001b[0m], \u001b[1mPython\u001b[0m[\u001b[1m\u001b[32m3.8.10\u001b[0m], \u001b[1mTitle\u001b[0m[\u001b[1m\u001b[33mError response\u001b[0m]"
+    },
+    {
+      "time": "2026-03-20T13:43:12.593963",
+      "agent": "recon",
+      "event": "run_nikto_output",
+      "detail": "/usr/bin/nikto: 5: exec: /var/lib/nikto/nikto.pl: not found"
+    },
+    {
+      "time": "2026-03-20T13:44:02.979662",
+      "agent": "recon",
+      "event": "completed",
+      "detail": "Target: 10.48.142.147 (thm / simple-ctf)\nOS guess: Linux\nOpen ports: 22/ssh, 80/http, 443/ssl/http, 3306/mysql\nWeb paths found: 2\nTech stack: unknown\nCredentials: 0 found\nUser shell: NO\nRoot shell: NO\nUser flag: NOT CAPTURED\nRoot flag: NOT CAPTURED\nTried exploits: none"
+    }
+  ]
+}

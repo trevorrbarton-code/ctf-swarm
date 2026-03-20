@@ -1,0 +1,65 @@
+# CTF Swarm Configuration
+
+ollama:
+  host: "http://localhost:11434"
+  model: "qwen2.5:7b"
+  timeout: 300          # seconds — tool output can be long
+  max_tokens: 4096
+  temperature: 0.2      # low temp = more deterministic hacking decisions
+
+skills:
+  db_path: "./skills/db/skills"
+  domains:
+    - penetration_testing
+    - red_teaming
+    - web_application_security
+    - network_security
+    - privilege_escalation
+    - digital_forensics
+
+tools:
+  nmap:      "nmap"
+  gobuster:  "gobuster"
+  ffuf:      "ffuf"
+  whatweb:   "whatweb"
+  nikto:     "nikto"
+  searchsploit: "searchsploit"
+  metasploit: "msfconsole"
+  msfvenom:  "msfvenom"
+  linpeas:   "/opt/linpeas/linpeas.sh"
+  winpeas:   "/opt/winpeas/winpeas.exe"
+  curl:      "curl"
+  hydra:     "hydra"
+  john:      "john"
+  hashcat:   "hashcat"
+  netcat:    "nc"
+  python3:   "python3"
+
+network:
+  vpn_interface: "tun0"           # standard OpenVPN tun interface
+  lhost_auto: true                # auto-detect from tun0
+  lhost_override: ""              # set manually if needed
+  default_lport: 4444
+
+platforms:
+  thm:
+    name: "TryHackMe"
+    flag_format: "THM{.*?}"
+    submit_url: "https://tryhackme.com/api/v2/tasks/answerQuestion"
+    api_token: ""                 # set via THM_API_TOKEN env var
+  htb:
+    name: "HackTheBox"
+    flag_format: "HTB{.*?}"
+    submit_url: "https://www.hackthebox.com/api/v4/assignment/flag/own"
+    api_token: ""                 # set via HTB_API_TOKEN env var
+
+swarm:
+  max_parallel_agents: 4
+  recon_timeout: 600              # 10 min max for recon phase
+  exploit_timeout: 900            # 15 min max per exploit attempt
+  privesc_timeout: 600
+  max_exploit_attempts: 5
+  memory_file: "./memory/session.json"
+  report_dir: "./reports"
+  log_dir: "./logs"
+  log_level: "INFO"
